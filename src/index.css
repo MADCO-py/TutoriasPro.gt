@@ -3,50 +3,35 @@
 @tailwind utilities;
 
 @layer base {
-  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+  body { @apply bg-white text-ink font-sans antialiased; -webkit-tap-highlight-color: transparent; }
+  :focus-visible { outline: 2px solid #FF8200; outline-offset: 2px; }
+  ::selection { background: #FF8200; color: #fff; }
+}
 
-  /* Sin border-radius en todo excepto full */
-  *:not(.rounded-full):not(img):not(.photo-circle) {
-    border-radius: 0 !important;
+@layer components {
+  /* Botones estilo Tesla: rectángulo suave, texto corto, ancho mínimo */
+  .btn {
+    @apply inline-flex h-10 min-w-[190px] items-center justify-center gap-2 rounded px-6 text-sm font-medium transition-colors duration-200 disabled:opacity-50;
   }
-  .rounded-full { border-radius: 9999px !important; }
+  .btn-primary   { @apply btn bg-brand text-white hover:bg-brand-dark; }
+  .btn-light     { @apply btn bg-white/90 text-ink hover:bg-white; }
+  .btn-ghost     { @apply btn bg-cloud text-ink hover:bg-line; }
+  .btn-dark      { @apply btn bg-ink text-white hover:bg-black; }
+  .btn-whatsapp  { @apply btn bg-whatsapp text-white hover:brightness-95; }
 
-  html { scroll-behavior: smooth; }
-
-  body {
-    @apply bg-background text-foreground font-sans antialiased;
-    background-image:
-      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
-    background-size: 48px 48px;
-    background-attachment: fixed;
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded border border-line bg-white px-4 py-2 text-sm text-ink transition-colors hover:border-ink;
   }
+  .chip-on { @apply border-brand bg-brand text-white hover:border-brand-dark; }
 
-  h1, h2, h3, h4 { @apply font-display; }
-
-  :focus-visible {
-    outline: 2px solid #18C964;
-    outline-offset: 2px;
-  }
-
-  ::selection {
-    background: #18C964;
-    color: #000;
-  }
+  .eyebrow { @apply text-xs font-semibold uppercase tracking-[0.18em] text-brand; }
+  .section-title { @apply text-3xl font-semibold tracking-tight text-ink sm:text-[40px] sm:leading-tight; }
+  .container-x { @apply mx-auto w-full max-w-[1400px] px-5 sm:px-10; }
 }
 
 @layer utilities {
   .text-balance { text-wrap: balance; }
-
-  .tag-mono {
-    @apply font-mono text-[10px] tracking-[0.2em] uppercase;
-  }
-
-  .glow-border {
-    box-shadow: 0 0 0 1px rgba(24,201,100,0.4), 0 0 20px rgba(24,201,100,0.1);
-  }
-
-  .section-label {
-    @apply tag-mono text-primary mb-3 block;
-  }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { scrollbar-width: none; }
 }

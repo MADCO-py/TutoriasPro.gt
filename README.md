@@ -1,6 +1,6 @@
-# MentorHub
+# Tutores Pro GT
 
-Plataforma de tutorías peer-to-peer para estudiantes de Guatemala.  
+Tutorías de Matemática, Física y Química en Guatemala, con estudiantes universitarios (UVG, URL, UFM).
 Stack: React + TypeScript + Vite + Tailwind CSS + Framer Motion
 
 ---
@@ -8,28 +8,31 @@ Stack: React + TypeScript + Vite + Tailwind CSS + Framer Motion
 ## Instalación
 
 ```bash
-# 1. Instalar dependencias
 npm install
-
-# 2. Correr en desarrollo
 npm run dev
-
-# 3. Build para producción
-npm run build
 ```
 
 ---
 
-## Agregar un nuevo mentor
+## ¿Dónde edito qué?
 
-1. Abre `src/data/tutors.ts`
-2. Copia uno de los objetos existentes en el array `TUTORS`
-3. Cambia todos los datos (nombre, slug, materias, horario, WhatsApp, etc.)
-4. Agrega la foto en `src/assets/FotoTutores/` con el nombre que pusiste en `photo`
-5. Guarda — aparecerá automáticamente en la lista
+| Qué | Archivo |
+|---|---|
+| Logo, número de WhatsApp, fotos del inicio, plataformas (Zoom/Teams/Discord) | `src/data/site.ts` |
+| Tutores (precios, horarios, temas, datos curiosos) | `src/data/tutors.ts` |
+| Materias, temas (área, subtemas, íconos, orden), duraciones, días | `src/data/subjects.ts` |
+| Preguntas frecuentes y respuestas del asistente | `src/data/faq.ts` |
+| Comentarios de los papás | `src/data/testimonials.ts` |
+| Preguntas de la prueba gratis (11 por materia) | `src/data/exam.ts` |
+| Descuento por estudiante extra (50 %) y duración recomendada | `src/lib/pricing.ts` |
 
-> El `slug` debe ser único y solo contener letras, números y guiones.  
-> Ejemplo: `"carlos-rodriguez"`
+### Agregar un tutor
+1. Abra `src/data/tutors.ts` y copie un bloque del arreglo `TUTORS`.
+2. Cambie nombre, `slug` (único, minúsculas y guiones), universidad, temas (ids de `subjects.ts`), días, horas (24 h: 14 = 2 PM) y precios por 40/60/90/120 minutos.
+3. Guarde: aparece solo en el directorio, el test y la calculadora.
+
+### Cambiar las fotos
+Ponga sus fotos en `public/fotos/` y en `src/data/site.ts` cambie la URL por `"/fotos/su-foto.jpg"`.
 
 ---
 

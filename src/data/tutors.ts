@@ -1,141 +1,112 @@
 import type { Tutor } from "@/types";
 
+// ─────────────────────────────────────────────────────────────
+// TUTORES — para agregar uno, copie un bloque y cambie los datos.
+// El "slug" debe ser único (solo minúsculas, números y guiones).
+// Precios recomendados en quetzales (Q) por duración en minutos.
+// ─────────────────────────────────────────────────────────────
+
 export const TUTORS: Tutor[] = [
   {
-    id:   "1",
-    slug: "marcelo-ixquiac",
-    name: "Marcelo Ixquiac",
-    // CAMBIAR FOTO: coloca marcelo.jpg en public/FotoTutores/
-    photo:  "/FotoTutores/marcelo.jpg",
-    // CAMBIAR BANNER: coloca banner-marcelo.jpg en public/FotoTutores/
-    banner: "",
-    career:            "Física Pura",
-    university:        "UVG",
-    badge:             "Mentor UVG",
-    since:             2023,
-    availabilityLabel: "4PM - 9PM",
-    priceFrom:         75,
-    subjects:          ["fisica", "matematica"],
-    levels:            ["diversificado", "universidad"],
-    bio: "Estudiante de Física Pura en la UVG. Me apasiona explicar la física desde la intuición, no solo la fórmula. He ayudado a más de 30 estudiantes a aprobar Física 1 y 2.",
-    topics: [
-      { course: "Física 1",  topics: ["Leyes de Newton", "Fricción", "DCL", "Trabajo y Energía", "Momento Lineal"] },
-      { course: "Física 2",  topics: ["Fluidos", "Bernoulli", "Hidrostática", "Termodinámica"] },
-      { course: "Cálculo",   topics: ["Límites", "Derivadas", "Integrales", "Aplicaciones"] },
-    ],
-    schedule: [
-      { hour: "4PM", days: { lun: true,  mar: true,  mie: false, jue: true,  vie: true } },
-      { hour: "5PM", days: { lun: true,  mar: true,  mie: false, jue: true,  vie: true } },
-      { hour: "6PM", days: { lun: true,  mar: true,  mie: false, jue: true,  vie: true } },
-      { hour: "7PM", days: { lun: true,  mar: true,  mie: false, jue: true,  vie: true } },
-      { hour: "8PM", days: { lun: true,  mar: true,  mie: false, jue: true,  vie: true } },
-      { hour: "9PM", days: { lun: true,  mar: true,  mie: false, jue: true,  vie: true } },
-    ],
-    // CAMBIAR NÚMERO AQUÍ (formato 502XXXXXXXX)
-    whatsapp: "50212345678",
-  },
-  {
-    id:   "2",
-    slug: "daniel-aguilar",
-    name: "Daniel Aguilar",
-    // CAMBIAR FOTO: coloca daniel.jpg en public/FotoTutores/
-    photo:  "/FotoTutores/daniel.jpg",
-    banner: "",
-    career:            "Ingeniería en Ciencias de la Computación",
-    university:        "UVG",
-    badge:             "Mentor UVG",
-    since:             2022,
-    availabilityLabel: "5PM - 8PM",
-    priceFrom:         90,
-    subjects:          ["programacion", "matematica", "electronica"],
-    levels:            ["diversificado", "universidad"],
-    bio: "Estudiante de Ingeniería en Ciencias de la Computación. Tutorías de programación desde cero y matemática para ingeniería con ejemplos prácticos y proyectos reales.",
-    topics: [
-      { course: "Programación 1",             topics: ["Variables y tipos", "Condicionales", "Ciclos", "Funciones", "Arreglos"] },
-      { course: "Estructuras de Datos",        topics: ["Listas enlazadas", "Pilas y colas", "Árboles", "Recursión"] },
-      { course: "Matemática para Ingeniería",  topics: ["Álgebra lineal", "Vectores", "Matrices", "Ecuaciones diferenciales"] },
-    ],
-    schedule: [
-      { hour: "4PM", days: { lun: false, mar: true,  mie: true,  jue: false, vie: true  } },
-      { hour: "5PM", days: { lun: true,  mar: true,  mie: true,  jue: true,  vie: true  } },
-      { hour: "6PM", days: { lun: true,  mar: true,  mie: true,  jue: true,  vie: false } },
-      { hour: "7PM", days: { lun: true,  mar: false, mie: true,  jue: true,  vie: false } },
-      { hour: "8PM", days: { lun: true,  mar: false, mie: true,  jue: true,  vie: false } },
-      { hour: "9PM", days: { lun: false, mar: false, mie: false, jue: false, vie: false } },
-    ],
-    whatsapp: "50287654321",
-  },
-  {
-    id:   "3",
+    id: "1",
     slug: "miguel-carranza",
-    name: "Miguel Ángel Carranza",
-    // CAMBIAR FOTO: coloca miguel.jpg en public/FotoTutores/
-    photo:  "/FotoTutores/miguel.jpg",
-    banner: "",
-    career:            "Ingeniería en Sistemas",
-    university:        "UVG",
-    badge:             "Mentor UVG",
-    since:             2023,
-    availabilityLabel: "A coordinar",
-    priceFrom:         40,   // Q40 por 40 minutos
-    subjects:          ["matematica", "fisica"],
-    levels:            ["secundaria", "diversificado"],
-    bio: "21 años, estudiante de Ingeniería en Sistemas en la UVG. Me especializo en matemática y física para nivel secundario, con un enfoque claro y paso a paso. Q40 por sesión de 40 minutos.",
-    topics: [
-      {
-        course: "Matemática Secundaria",
-        topics: ["Álgebra", "Ecuaciones y desigualdades", "Factorización", "Productos notables", "Funciones", "Sistemas de ecuaciones", "Geometría", "Trigonometría", "Estadística básica", "Probabilidad", "Pre-cálculo"],
-      },
-      {
-        course: "Física",
-        topics: ["Leyes de Newton", "Fuerza y movimiento", "Fricción", "DCL", "Estática", "Trabajo y energía", "Cantidad de movimiento", "MRU", "MRUA"],
-      },
+    name: "Miguel Carranza",
+    university: "UVG",
+    career: "Ingeniería Mecánica",
+    year: "4.º año",
+    gpa: 89, // EJEMPLO: poner el promedio real
+    age: 21, // EJEMPLO
+    from: "Mixco", // EJEMPLO
+    why: "Cuando estaba en el cole, un cuate de la U me explicó física y todo me hizo clic. Quiero hacer lo mismo por otros patojos.", // EJEMPLO
+    tagline: "Física y Mate sin miedo, con ejemplos de la vida real",
+    bio: "Explico la física con cosas que el patojo ve todos los días: el bus frenando, la pelota de fut, el agua del chorro. Primero se entiende la idea, después la fórmula.",
+    funFacts: [
+      "Armó un carrito solar para un concurso de la U",
+      "Resuelve el cubo Rubik en menos de un minuto",
+      "Fan de los atardeceres en el lago de Atitlán",
     ],
-    schedule: [
-      { hour: "4PM", days: { lun: true,  mar: true,  mie: true,  jue: true,  vie: true } },
-      { hour: "5PM", days: { lun: true,  mar: true,  mie: true,  jue: true,  vie: true } },
-      { hour: "6PM", days: { lun: true,  mar: true,  mie: true,  jue: true,  vie: true } },
-      { hour: "7PM", days: { lun: true,  mar: true,  mie: true,  jue: true,  vie: true } },
-    ],
-    // CAMBIAR NÚMERO DE WHATSAPP DE MIGUEL
-    whatsapp: "50200000001",
+    subjects: ["fisica", "matematica"],
+    topics: ["fisica-cole", "fisica-1", "fisica-2", "algebra", "trigonometria", "precalculo", "calculo-1"],
+    levels: ["diversificado", "universidad"],
+    days: ["lun", "mar", "mie", "jue", "vie"],
+    hours: [14, 15, 16, 17, 18],
+    prices: { 40: 50, 60: 75, 90: 105, 120: 135 },
   },
   {
-    id:   "4",
-    slug: "karmen",
-    name: "Karmen",
-    // CAMBIAR FOTO: coloca karmen.jpg en public/FotoTutores/
-    photo:  "/FotoTutores/karmen.jpg",
-    banner: "",
-    career:            "Ingeniería Química",
-    university:        "UVG",
-    badge:             "Mentor UVG",
-    since:             2023,
-    availabilityLabel: "A coordinar",
-    priceFrom:         75,
-    subjects:          ["quimica", "matematica", "fisica"],
-    levels:            ["secundaria", "diversificado", "universidad"],
-    bio: "21 años, estudiante de Ingeniería Química en la UVG. Imparto tutorías de Matemática, Física, Química y Biología. Me apasiona hacer la ciencia accesible para todos los niveles.",
-    topics: [
-      { course: "Matemática",   topics: ["Álgebra", "Geometría", "Trigonometría", "Cálculo básico", "Estadística"] },
-      { course: "Física",       topics: ["Mecánica", "Dinámica", "Estática", "Energía y trabajo", "Electricidad básica"] },
-      { course: "Química",      topics: ["Química General", "Química Orgánica", "Química Inorgánica", "Bioquímica"] },
-      { course: "Biología",     topics: ["Biología General", "Biología Celular", "Genética básica", "Microbiología básica"] },
+    id: "2",
+    slug: "marcelo-ixquiak",
+    name: "Marcelo Ixquiak",
+    university: "UVG",
+    career: "Licenciatura en Matemática Aplicada",
+    year: "3.er año",
+    gpa: 94, // EJEMPLO: poner el promedio real
+    age: 20, // EJEMPLO
+    from: "Quetzaltenango", // EJEMPLO
+    why: "A mí me costó la mate al principio. Sé lo que se siente no entender, por eso explico con paciencia y sin regaños.", // EJEMPLO
+    tagline: "Solo Mate, pero de pies a cabeza: desde básicos hasta Cálculo 3",
+    bio: "Me dedico 100 % a matemática. Trabajo paso a pasito, con muchos ejercicios, hasta que el estudiante los saca solo. Ideal para parciales de Cálculo.",
+    funFacts: [
+      "Se sabe 50 decimales de π (y los recita si se lo piden)",
+      "Ganó medalla en la Olimpiada Nacional de Matemática",
+      "Toca marimba los fines de semana",
     ],
-    schedule: [
-      { hour: "4PM", days: { lun: true,  mar: true,  mie: true,  jue: true,  vie: true } },
-      { hour: "5PM", days: { lun: true,  mar: true,  mie: true,  jue: true,  vie: true } },
-      { hour: "6PM", days: { lun: true,  mar: true,  mie: true,  jue: true,  vie: true } },
-      { hour: "7PM", days: { lun: true,  mar: true,  mie: true,  jue: true,  vie: true } },
+    subjects: ["matematica"],
+    topics: ["mate-basica", "algebra", "trigonometria", "precalculo", "calculo-1", "calculo-2", "calculo-3", "algebra-lineal"],
+    levels: ["basicos", "diversificado", "universidad"],
+    days: ["lun", "mar", "jue", "vie", "sab"],
+    hours: [14, 15, 16, 17],
+    prices: { 40: 45, 60: 70, 90: 100, 120: 130 },
+  },
+  {
+    id: "3",
+    slug: "aldo",
+    name: "Aldo",
+    university: "UFM",
+    career: "Ingeniería Química",
+    year: "4.º año",
+    gpa: 90, // EJEMPLO: poner el promedio real
+    age: 22, // EJEMPLO
+    from: "Antigua Guatemala", // EJEMPLO
+    why: "Me encanta ver la cara de alguien cuando por fin entiende una reacción. Además, enseñar me ayuda a repasar para mis parciales.", // EJEMPLO
+    tagline: "Química clarita: balanceo, estequiometría y orgánica",
+    bio: "La química no es memorizar, es entender por qué reaccionan las cosas. Uso modelos, dibujos y trucos para que la tabla periódica deje de dar miedo.",
+    funFacts: [
+      "Hace su propio jabón artesanal en el laboratorio",
+      "Fue auxiliar de Química General en la U",
+      "Cocina un pepián que es la envidia de la familia",
     ],
-    // CAMBIAR NÚMERO DE WHATSAPP DE KARMEN
-    whatsapp: "50200000002",
+    subjects: ["quimica"],
+    topics: ["quimica-cole", "quimica-1", "quimica-2", "quimica-org"],
+    levels: ["basicos", "diversificado", "universidad"],
+    days: ["mar", "mie", "jue", "sab", "dom"],
+    hours: [15, 16, 17, 18],
+    prices: { 40: 50, 60: 75, 90: 110, 120: 140 },
+  },
+  {
+    id: "4",
+    slug: "luis-savedra",
+    name: "Luis Savedra",
+    university: "URL",
+    career: "Ingeniería Industrial",
+    year: "3.er año",
+    gpa: 87, // EJEMPLO: poner el promedio real
+    age: 20, // EJEMPLO
+    from: "Villa Nueva", // EJEMPLO
+    why: "Tengo hermanos en básicos y siempre les ayudo con tareas. Me di cuenta de que me gusta y se me da enseñar.", // EJEMPLO
+    tagline: "Mate y Química para el cole: bases fuertes, buenas notas",
+    bio: "Me enfoco en estudiantes de básicos y diversificado. Tengo mucha paciencia y armo guías de repaso para que estudien también por su cuenta.",
+    funFacts: [
+      "Corrió la media maratón de la Ciudad de Guatemala",
+      "Tiene un canal donde explica ejercicios en 60 segundos",
+      "Colecciona calculadoras científicas antiguas",
+    ],
+    subjects: ["matematica", "quimica"],
+    topics: ["mate-basica", "algebra", "trigonometria", "estadistica", "quimica-cole", "quimica-1"],
+    levels: ["basicos", "diversificado"],
+    days: ["lun", "mie", "vie", "sab", "dom"],
+    hours: [14, 15, 16, 17, 18],
+    prices: { 40: 40, 60: 60, 90: 85, 120: 110 },
   },
 ];
 
-// CAMBIAR NÚMERO PARA APLICACIONES DE MENTORES
-export const MENTOR_APPLICATIONS_WHATSAPP = "50299999999";
-
-export function getTutorBySlug(slug: string): Tutor | undefined {
-  return TUTORS.find((t) => t.slug === slug);
-}
+export const tutorBySlug = (slug: string) => TUTORS.find((t) => t.slug === slug);

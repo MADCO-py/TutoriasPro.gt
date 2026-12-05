@@ -1,54 +1,90 @@
-import { Link, NavLink } from "react-router-dom";
-import { GraduationCap } from "lucide-react";
-import { buttonVariants } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import { Menu, X, Phone } from "lucide-react";
+import { LOGO_SRC, PHONE_DISPLAY, whatsappLink } from "@/data/site";
+import { useGoToSection } from "@/lib/scroll";
+
+const LINKS = [
+  { href: "test",      label: "Test" },
+  { href: "tutores",   label: "Tutores" },
+  { href: "precios",   label: "Precios" },
+  { href: "/prueba", label: "Prueba gratis", route: true },
+  { href: "/quiero-ser-tutor", label: "Ser tutor", route: true },
+];
+
+export function Logo() {
+  if (LOGO_SRC) {
+    return (
+      <Link to="/" aria-label="Tutores Pro GT, inicio">
+        <img src={import.meta.env.BASE_URL + LOGO_SRC.replace(/^\//, "")} alt="Tutores Pro GT" className="h-8 w-auto" />
+      </Link>
+    );
+  }
+  return (
+    <Link to="/" className="flex items-center gap-2" aria-label="Tutores Pro GT, inicio">
+      <span className="text-[15px] font-bold uppercase tracking-[0.32em] text-ink">Tutores Pro</span>
+      <span className="rounded bg-brand px-1.5 py-0.5 text-[11px] font-bold tracking-wider text-white">GT</span>
+    </Link>
+  );
+}
 
 export function Navbar() {
+  const [open, setOpen] = useState(false);
+  const goTo = useGoToSection();
+
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-black/95 backdrop-blur-sm">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
+    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur">
+      <div className="container-x flex h-14 items-center justify-between">
+        <Logo />
 
-        <Link to="/" className="flex items-center gap-3">
-          <span className="flex h-8 w-8 items-center justify-center border border-primary bg-primary/10 text-primary">
-            <GraduationCap className="h-4 w-4" />
-          </span>
-          <span className="font-display text-xl font-bold tracking-tight text-white">
-            MentorHub
-          </span>
-        </Link>
-
-        <nav className="hidden items-center gap-8 sm:flex">
-          {[
-            { to: "/", label: "Mentores" },
-            { to: "/quiero-ser-mentor", label: "Quiero ser mentor" },
-          ].map(({ to, label }) => (
-            <NavLink
-              key={to}
-              to={to}
-              end
-              className={({ isActive }) =>
-                cn(
-                  "font-mono text-[11px] tracking-[0.2em] uppercase transition-colors",
-                  isActive ? "text-primary" : "text-muted hover:text-white"
-                )
-              }
-            >
-              {label}
-            </NavLink>
-          ))}
+        <nav className="hidden items-center gap-1 lg:flex">
+          {LINKS.map((l) =>
+            l.route ? (
+              <Link key={l.href} to={l.href} className="rounded px-4 py-1.5 text-sm font-medium text-ink hover:bg-cloud">
+                {l.label}
+              </Link>
+            ) : (
+              <button key={l.href} onClick={() => goTo(l.href)} className="rounded px-4 py-1.5 text-sm font-medium text-ink hover:bg-cloud">
+                {l.label}
+              </button>
+            )
+          )}
         </nav>
 
-        <Link
-          to="/quiero-ser-mentor"
-          className={cn(buttonVariants({ size: "sm" }), "hidden sm:inline-flex")}
-        >
-          Aplicar como mentor
-        </Link>
-
-        <Link to="/quiero-ser-mentor" className="font-mono text-[11px] uppercase tracking-widest text-primary sm:hidden">
-          Aplicar
-        </Link>
+        <div className="flex items-center gap-2">
+          <a
+            href={whatsappLink("¡Hola! Quisiera información sobre las tutorías de Tutores Pro GT.")}
+            target="_blank" rel="noreferrer"
+            className="hidden items-center gap-2 rounded px-3 py-1.5 text-sm font-medium text-ink hover:bg-cloud sm:flex"
+          >
+            <Phone className="h-4 w-4 text-brand" /> {PHONE_DISPLAY}
+          </a>
+          <button
+            onClick={() => setOpen(!open)}
+            className="rounded p-2 hover:bg-cloud lg:hidden"
+            aria-label={open ? "Cerrar menú" : "Abrir menú"}
+          >
+            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
       </div>
+
+      {open && (
+        <nav className="border-t border-line bg-white lg:hidden">
+          <div className="container-x flex flex-col py-3">
+            {LINKS.map((l) =>
+              l.route ? (
+                <Link key={l.href} to={l.href} onClick={() => setOpen(false)} className="rounded px-3 py-3 font-medium hover:bg-cloud">{l.label}</Link>
+              ) : (
+                <button key={l.href} onClick={() => { setOpen(false); goTo(l.href); }} className="rounded px-3 py-3 text-left font-medium hover:bg-cloud">{l.label}</button>
+              )
+            )}
+            <a href={whatsappLink("¡Hola! Quisiera información sobre las tutorías.")} className="flex items-center gap-2 rounded px-3 py-3 font-medium text-brand">
+              <Phone className="h-4 w-4" /> WhatsApp {PHONE_DISPLAY}
+            </a>
+          </div>
+        </nav>
+      )}
     </header>
   );
 }
