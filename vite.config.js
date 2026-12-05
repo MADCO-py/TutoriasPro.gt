@@ -8,7 +8,7 @@ export default defineConfig(function (_a) {
         // En desarrollo (npm run dev) usa "/" → funciona en localhost:5173
         // En producción (npm run build / npm run deploy) cambia el string
         // por el nombre exacto de tu repo en GitHub: "/nombre-de-tu-repo/"
-        base: command === "build" ? "/MentorHub/" : "/",
+        base: command === "build" ? "/TutoriasPro.gt/" : "/",
         resolve: {
             alias: {
                 "@": path.resolve(__dirname, "./src"),
