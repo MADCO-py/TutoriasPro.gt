@@ -4,13 +4,13 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Paleta Notas de Genio GT: blanco + naranja tipo Flipper Zero
+        // Paleta Tutores Pro GT: blanco + naranja del logo
         brand: {
-          DEFAULT: "#FF8200",
-          dark:    "#E06F00",
-          soft:    "#FFF3E6",
+          DEFAULT: "#F77A10", // naranja del logo
+          dark:    "#DB6A08",
+          soft:    "#FEF2E7",
         },
-        ink:      "#171A20", // texto principal (casi negro)
+        ink:      "#111D27", // azul casi negro del logo
         muted:    "#5C5E62", // texto secundario
         line:     "#E5E5E5",
         cloud:    "#F4F4F4", // fondo de tarjetas

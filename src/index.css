@@ -5,8 +5,8 @@
 @layer base {
   html { scroll-behavior: smooth; scroll-padding-top: 64px; }
   body { @apply bg-white text-ink font-sans antialiased; -webkit-tap-highlight-color: transparent; }
-  :focus-visible { outline: 2px solid #FF8200; outline-offset: 2px; }
-  ::selection { background: #FF8200; color: #fff; }
+  :focus-visible { outline: 2px solid #F77A10; outline-offset: 2px; }
+  ::selection { background: #F77A10; color: #fff; }
 }
 
 @layer components {

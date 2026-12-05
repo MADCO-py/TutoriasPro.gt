@@ -16,7 +16,7 @@ export function Logo() {
   if (LOGO_SRC) {
     return (
       <Link to="/" aria-label="Tutores Pro GT, inicio">
-        <img src={import.meta.env.BASE_URL + LOGO_SRC.replace(/^\//, "")} alt="Tutores Pro GT" className="h-8 w-auto" />
+        <img src={import.meta.env.BASE_URL + LOGO_SRC.replace(/^\//, "")} alt="Tutores Pro GT" width={553} height={144} className="h-10 w-auto sm:h-11" />
       </Link>
     );
   }

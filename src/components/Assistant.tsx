@@ -160,7 +160,7 @@ export function Assistant() {
           >
             <header className="flex h-14 shrink-0 items-center justify-between px-4">
               <button onClick={() => setOpen(false)} className="rounded p-1.5 hover:bg-cloud" aria-label="Minimizar"><Minus className="h-4 w-4" /></button>
-              <p className="text-sm font-semibold">Profe · Asistente</p>
+              <p className="flex items-center gap-2 text-sm font-semibold"><img src={import.meta.env.BASE_URL + "logo-icon.png"} alt="" className="h-6 w-auto" /> Profe · Asistente</p>
               <button onClick={reset} className="rounded p-1.5 hover:bg-cloud" aria-label="Cerrar y borrar conversación"><X className="h-4 w-4" /></button>
             </header>
 

@@ -4,9 +4,9 @@
 
 export const SITE_NAME = "Tutores Pro GT";
 
-// LOGO: ponga el archivo en /public (por ejemplo /public/logo.png) y escriba "/logo.png".
+// LOGO: archivo en /public. Para cambiarlo, reemplace public/logo.webp (o ponga otro y escriba su ruta).
 // Si lo deja vacío ("") se muestra el logo de texto TUTORES PRO [GT].
-export const LOGO_SRC: string = "";
+export const LOGO_SRC: string = "/logo.webp";
 
 // Número de WhatsApp del coordinador (todas las solicitudes llegan aquí)
 export const PHONE_DISPLAY  = "3968-8410";
