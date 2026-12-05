@@ -1,5 +1,6 @@
 import type { Day } from "@/types";
 import { daysLabel } from "@/data/subjects";
+import { UNI_DISCOUNT } from "@/lib/pricing";
 
 // ─────────────────────────────────────────────────────────────
 // Solicitud de tutoría: lo que el papá escogió.
@@ -23,6 +24,8 @@ export interface BookingRequest {
   days?: Day[];
   total: number;
   platform?: string;
+  /** Pidió el descuento universitario */
+  uni?: boolean;
 }
 
 // Opciones de "¿Cómo nos conoció?"
@@ -54,6 +57,7 @@ export function buildMessage(req: BookingRequest, heardFrom: string, code: strin
 
   if (req.days) L.push(`📅 *Días que le quedan:* ${daysLabel(req.days)}`);
   L.push(`👥 *Estudiantes:* ${req.students}${req.students > 1 ? " (combo 50 % al segundo)" : ""}`);
+  if (req.uni) L.push(`🎓 *Descuento universitario:* ${UNI_DISCOUNT * 100} % (ya incluido en el total)`);
   if (req.platform) L.push(`💻 *Plataforma:* ${req.platform}`);
   L.push(`💰 *Total estimado:* ${fmt(req.total)}`);
   if (heardFrom) L.push(`📣 *Nos conoció por:* ${heardFrom}`);
@@ -62,7 +66,12 @@ export function buildMessage(req: BookingRequest, heardFrom: string, code: strin
   // Espacios para que el papá complete en el mismo WhatsApp (sin formularios)
   L.push("✍️ *Mis datos:*");
   L.push("Mi nombre: ");
-  L.push("Nombre y grado del estudiante: ");
+  if (req.uni) {
+    L.push("Universidad y carrera: ");
+    L.push("(Le mando foto de mi carné vigente 🪪)");
+  } else {
+    L.push("Nombre y grado del estudiante: ");
+  }
   L.push("Lo necesita para (parcial, tarea, examen…): ");
   L.push("");
   L.push(`_Enviado desde: ${req.source}_`);

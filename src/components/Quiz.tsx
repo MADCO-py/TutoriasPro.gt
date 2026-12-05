@@ -45,7 +45,7 @@ export function Quiz() {
     <button
       onClick={onClick}
       className={cn(
-        "flex w-full flex-col items-center gap-2 rounded-lg border bg-white p-4 text-center transition-all hover:-translate-y-0.5 hover:shadow-md sm:flex-row sm:gap-4 sm:p-5 sm:text-left",
+        "flex w-full flex-col items-center gap-2 rounded-lg border bg-surface p-4 text-center transition-all hover:-translate-y-0.5 hover:shadow-md sm:flex-row sm:gap-4 sm:p-5 sm:text-left",
         on ? "border-brand ring-2 ring-brand/30" : "border-line"
       )}
     >
@@ -62,7 +62,7 @@ export function Quiz() {
           <p className="mt-3 text-muted">Tres preguntitas y le decimos quién le cae al pelo a su patojo.</p>
         </div>
 
-        <div className="mx-auto mt-8 max-w-3xl rounded-xl bg-white p-5 shadow-sm sm:mt-10 sm:p-10">
+        <div className="mx-auto mt-8 max-w-3xl rounded-xl bg-surface p-5 shadow-sm sm:mt-10 sm:p-10">
           {/* Barra de progreso */}
           <div className="mb-8 flex items-center gap-2">
             {STEPS.map((s, k) => (

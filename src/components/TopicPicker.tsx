@@ -29,14 +29,14 @@ export function TopicPicker({ open, onOpen, selected, onToggle }: Props) {
               aria-expanded={on}
               className={cn(
                 "relative flex flex-col items-center gap-2 rounded-lg border px-2 py-4 transition-colors sm:flex-row sm:justify-center",
-                on ? "border-brand bg-brand text-white" : "border-line bg-white hover:border-ink"
+                on ? "border-brand bg-brand text-white" : "border-line bg-surface hover:border-ink"
               )}
             >
               <Icon className="h-5 w-5" />
               <span className="text-sm font-semibold sm:text-base">{label}</span>
               <ChevronDown className={cn("hidden h-4 w-4 transition-transform sm:block", on && "rotate-180")} />
               {count > 0 && (
-                <span className={cn("absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-sm px-1 text-[11px] font-bold", on ? "bg-ink text-white" : "bg-brand text-white")}>
+                <span className={cn("absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-sm px-1 text-[11px] font-bold", on ? "bg-ink text-surface" : "bg-brand text-white")}>
                   {count}
                 </span>
               )}
@@ -74,7 +74,7 @@ export function TopicPicker({ open, onOpen, selected, onToggle }: Props) {
                       aria-pressed={on}
                       className={cn(
                         "group flex h-full w-full gap-3 rounded-lg border p-3.5 text-left transition-all",
-                        on ? "border-brand bg-brand-soft" : "border-line bg-white hover:border-ink"
+                        on ? "border-brand bg-brand-soft" : "border-line bg-surface hover:border-ink"
                       )}
                     >
                       <span className={cn(
@@ -94,7 +94,7 @@ export function TopicPicker({ open, onOpen, selected, onToggle }: Props) {
                           </span>
                         </span>
                         <span className="mt-1.5 block text-xs leading-relaxed text-muted">{t.subtopics.join(" · ")}</span>
-                        <span className="mt-2 inline-block rounded bg-white px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-muted">
+                        <span className="mt-2 inline-block rounded bg-surface px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-muted">
                           {LEVELS.find((l) => l.value === t.level)?.label}
                         </span>
                       </span>

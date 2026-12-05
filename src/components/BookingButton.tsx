@@ -31,7 +31,7 @@ export function HeardFrom({ className, dark = false }: { className?: string; dar
               "rounded border px-2.5 py-1 text-xs font-medium transition-colors",
               value === x
                 ? "border-brand bg-brand text-white"
-                : dark ? "border-white/20 text-white/80 hover:border-white" : "border-line bg-white hover:border-ink"
+                : dark ? "border-white/20 text-white/80 hover:border-white" : "border-line bg-surface hover:border-ink"
             )}
           >
             {x}

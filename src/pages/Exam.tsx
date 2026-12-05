@@ -130,7 +130,7 @@ export function Exam() {
                     )}
                   >
                     <span className={cn("flex h-8 w-8 shrink-0 items-center justify-center rounded text-sm font-semibold",
-                      picked !== null && isAnswer ? "bg-brand text-white" : picked !== null && isPicked ? "bg-ink text-white" : "bg-cloud")}>
+                      picked !== null && isAnswer ? "bg-brand text-white" : picked !== null && isPicked ? "bg-ink text-surface" : "bg-cloud")}>
                       {picked !== null && isAnswer ? <Check className="h-4 w-4" /> : picked !== null && isPicked ? <X className="h-4 w-4" /> : LETTERS[k]}
                     </span>
                     {opt}
@@ -189,7 +189,7 @@ function Result({ subject, subjectLabel, answers, onRetry, onOther }: {
             <h1 className="mt-2 text-3xl font-semibold">{verdict.title}</h1>
           </div>
           <span className={cn("self-start rounded-sm px-3 py-1.5 text-sm font-semibold sm:self-auto",
-            score <= 7 ? "bg-brand text-white" : "bg-ink text-white")}>{verdict.tag}</span>
+            score <= 7 ? "bg-brand text-white" : "bg-ink text-surface")}>{verdict.tag}</span>
         </div>
         <p className="mt-4 max-w-2xl text-lg text-muted">{verdict.text}</p>
 

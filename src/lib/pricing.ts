@@ -5,6 +5,16 @@ import { TUTORS } from "@/data/tutors";
 /** Descuento para cada estudiante adicional (0.5 = 50 %) */
 export const EXTRA_STUDENT_DISCOUNT = 0.5;
 
+/**
+ * Descuento universitario (0.2 = 20 %). EJEMPLO: cámbielo aquí y se actualiza en todo el sitio.
+ * Para cualquier estudiante universitario que lleve sus propias tutorías, sin importar la universidad.
+ * Se confirma con foto del carné vigente por WhatsApp.
+ */
+export const UNI_DISCOUNT = 0.2;
+
+/** Avisa a la calculadora que active el descuento universitario */
+export const UNI_EVENT = "tp-uni-on";
+
 /** Precio total: el primer estudiante paga completo, cada estudiante extra paga la mitad. */
 export function sessionPrice(base: number, students: number) {
   if (students <= 1) return base;

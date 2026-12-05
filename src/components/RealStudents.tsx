@@ -40,7 +40,7 @@ export function RealStudents() {
             <ul className="mt-4 grid gap-3 sm:grid-cols-2">
               {TUTORS.map((t) => (
                 <li key={t.id}>
-                  <Link to={`/tutor/${t.slug}`} className="flex items-center gap-3 rounded bg-white p-3 transition-shadow hover:shadow-md">
+                  <Link to={`/tutor/${t.slug}`} className="flex items-center gap-3 rounded bg-surface p-3 transition-shadow hover:shadow-md">
                     <Initials name={t.name} className="h-11 w-11" />
                     <div className="min-w-0">
                       <p className="truncate font-semibold">{t.name}, {t.age}</p>
@@ -53,14 +53,14 @@ export function RealStudents() {
           </div>
 
           {/* Mensaje del coordinador */}
-          <figure className="rounded-md bg-ink p-6 text-white">
+          <figure className="rounded-md bg-panel p-6 text-white">
             <blockquote className="text-lg leading-relaxed">“{COORDINATOR.message}”</blockquote>
             <figcaption className="mt-5 flex items-center justify-between gap-4">
               <span>
                 <span className="block font-semibold">{COORDINATOR.name || "El coordinador"}</span>
                 <span className="text-sm text-white/60">{COORDINATOR.role}</span>
               </span>
-              <a href={whatsappLink("¡Hola! Quisiera hablar con el coordinador de Tutores Pro GT.")} target="_blank" rel="noreferrer" className="btn shrink-0 min-w-0 bg-white text-ink hover:bg-white/90">
+              <a href={whatsappLink("¡Hola! Quisiera hablar con el coordinador de Tutores Pro GT.")} target="_blank" rel="noreferrer" className="btn shrink-0 min-w-0 bg-white text-navy hover:bg-white/90">
                 Hablar conmigo
               </a>
             </figcaption>

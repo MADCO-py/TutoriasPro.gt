@@ -9,6 +9,7 @@ import { HowItWorks } from "@/components/HowItWorks";
 import { RealStudents } from "@/components/RealStudents";
 import { Testimonials } from "@/components/Testimonials";
 import { ExamTeaser } from "@/components/ExamTeaser";
+import { UniDiscount } from "@/components/UniDiscount";
 import { GALLERY, whatsappLink } from "@/data/site";
 
 export function Home() {
@@ -30,9 +31,10 @@ export function Home() {
       <ExamTeaser />
       <Directory />
       <Calculator />
+      <UniDiscount />
 
       {/* Tarjetas grandes estilo Tesla */}
-      <section className="container-x grid gap-5 py-14 sm:py-20 lg:grid-cols-2">
+      <section className="container-x grid gap-5 pb-14 sm:pb-20 lg:grid-cols-2">
         <div className="relative h-[380px] overflow-hidden rounded-xl sm:h-[440px]">
           <img src={GALLERY[2].image} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />

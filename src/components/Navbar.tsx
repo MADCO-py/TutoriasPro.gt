@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Menu, X, Phone } from "lucide-react";
+import { Menu, X, Phone, Sun, Moon } from "lucide-react";
 import { LOGO_SRC, PHONE_DISPLAY, whatsappLink } from "@/data/site";
 import { useGoToSection } from "@/lib/scroll";
+import { useTheme } from "@/lib/theme";
 
 const LINKS = [
   { href: "test",      label: "Test" },
@@ -16,7 +17,8 @@ export function Logo() {
   if (LOGO_SRC) {
     return (
       <Link to="/" aria-label="Tutores Pro GT, inicio">
-        <img src={import.meta.env.BASE_URL + LOGO_SRC.replace(/^\//, "")} alt="Tutores Pro GT" width={553} height={144} className="h-10 w-auto sm:h-11" />
+        <img src={import.meta.env.BASE_URL + LOGO_SRC.replace(/^\//, "")} alt="Tutores Pro GT" width={553} height={144} className="h-10 w-auto sm:h-11 dark:hidden" />
+        <img src={import.meta.env.BASE_URL + "logo-dark.webp"} alt="Tutores Pro GT" width={553} height={144} className="hidden h-10 w-auto sm:h-11 dark:block" />
       </Link>
     );
   }
@@ -28,12 +30,27 @@ export function Logo() {
   );
 }
 
+export function ThemeToggle({ className = "" }: { className?: string }) {
+  const { theme, toggle } = useTheme();
+  const dark = theme === "dark";
+  return (
+    <button
+      onClick={toggle}
+      className={"rounded p-2 text-ink hover:bg-cloud " + className}
+      aria-label={dark ? "Cambiar a modo claro" : "Cambiar a modo oscuro"}
+      title={dark ? "Modo claro" : "Modo oscuro"}
+    >
+      {dark ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+    </button>
+  );
+}
+
 export function Navbar() {
   const [open, setOpen] = useState(false);
   const goTo = useGoToSection();
 
   return (
-    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur">
+    <header className="sticky top-0 z-40 bg-surface/95 backdrop-blur">
       <div className="container-x flex h-14 items-center justify-between">
         <Logo />
 
@@ -59,6 +76,7 @@ export function Navbar() {
           >
             <Phone className="h-4 w-4 text-brand" /> {PHONE_DISPLAY}
           </a>
+          <ThemeToggle />
           <button
             onClick={() => setOpen(!open)}
             className="rounded p-2 hover:bg-cloud lg:hidden"
@@ -70,7 +88,7 @@ export function Navbar() {
       </div>
 
       {open && (
-        <nav className="border-t border-line bg-white lg:hidden">
+        <nav className="border-t border-line bg-surface lg:hidden">
           <div className="container-x flex flex-col py-3">
             {LINKS.map((l) =>
               l.route ? (

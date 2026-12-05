@@ -43,7 +43,7 @@ export function Directory() {
   const clear = () => { setSubjects([]); setLevel(""); setUni(""); setDays([]); setHour(""); setMaxPrice(MAX_HOUR_PRICE); };
   const toggleSubject = (s: Subject) => setSubjects((v) => (v.includes(s) ? v.filter((x) => x !== s) : [...v, s]));
 
-  const select = "h-11 w-full rounded border border-line bg-white px-3 text-base focus:border-brand focus:outline-none sm:h-10 sm:text-sm";
+  const select = "h-11 w-full rounded border border-line bg-surface px-3 text-base focus:border-brand focus:outline-none sm:h-10 sm:text-sm";
 
   return (
     <section id="tutores" className="container-x py-14 sm:py-20">

@@ -3,8 +3,31 @@
 @tailwind utilities;
 
 @layer base {
-  html { scroll-behavior: smooth; scroll-padding-top: 64px; }
-  body { @apply bg-white text-ink font-sans antialiased; -webkit-tap-highlight-color: transparent; }
+  /* Paleta (R G B). Modo claro por defecto; .dark en <html> activa el oscuro */
+  :root {
+    --surface: 255 255 255;
+    --cloud: 244 244 244;
+    --line: 229 229 229;
+    --ink: 17 29 39;
+    --muted: 92 94 98;
+    --panel: 17 29 39;
+    --brand-dark: 219 106 8;
+    --brand-soft: 254 242 231;
+    color-scheme: light;
+  }
+  .dark {
+    --surface: 11 17 23;
+    --cloud: 21 30 39;
+    --line: 38 49 60;
+    --ink: 238 241 244;
+    --muted: 154 164 174;
+    --panel: 24 35 46;
+    --brand-dark: 255 154 69;
+    --brand-soft: 58 36 20;
+    color-scheme: dark;
+  }
+  html { transition: background-color .2s; scroll-behavior: smooth; scroll-padding-top: 64px; }
+  body { @apply bg-surface text-ink font-sans antialiased; -webkit-tap-highlight-color: transparent; }
   :focus-visible { outline: 2px solid #F77A10; outline-offset: 2px; }
   ::selection { background: #F77A10; color: #fff; }
 }
@@ -14,16 +37,16 @@
   .btn {
     @apply inline-flex h-10 min-w-[190px] items-center justify-center gap-2 rounded px-6 text-sm font-medium transition-colors duration-200 disabled:opacity-50;
   }
-  .btn-primary   { @apply btn bg-brand text-white hover:bg-brand-dark; }
-  .btn-light     { @apply btn bg-white/90 text-ink hover:bg-white; }
+  .btn-primary   { @apply btn bg-brand text-white hover:bg-[#DB6A08]; }
+  .btn-light     { @apply btn bg-white/90 text-navy hover:bg-white; }
   .btn-ghost     { @apply btn bg-cloud text-ink hover:bg-line; }
-  .btn-dark      { @apply btn bg-ink text-white hover:bg-black; }
+  .btn-dark      { @apply btn bg-ink text-surface hover:bg-ink/85; }
   .btn-whatsapp  { @apply btn bg-whatsapp text-white hover:brightness-95; }
 
   .chip {
-    @apply inline-flex items-center gap-1.5 rounded border border-line bg-white px-4 py-2 text-sm text-ink transition-colors hover:border-ink;
+    @apply inline-flex items-center gap-1.5 rounded border border-line bg-surface px-4 py-2 text-sm text-ink transition-colors hover:border-ink;
   }
-  .chip-on { @apply border-brand bg-brand text-white hover:border-brand-dark; }
+  .chip-on { @apply border-brand bg-brand text-white hover:border-[#DB6A08]; }
 
   .eyebrow { @apply text-xs font-semibold uppercase tracking-[0.18em] text-brand; }
   .section-title { @apply text-3xl font-semibold tracking-tight text-ink sm:text-[40px] sm:leading-tight; }

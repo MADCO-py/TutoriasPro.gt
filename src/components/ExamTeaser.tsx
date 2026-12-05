@@ -8,7 +8,7 @@ export function ExamTeaser() {
   const sample = EXAMS.fisica[2];
   return (
     <section className="container-x py-14 sm:py-20">
-      <div className="grid overflow-hidden rounded-md bg-ink text-white lg:grid-cols-2">
+      <div className="grid overflow-hidden rounded-md bg-panel text-white lg:grid-cols-2">
         <div className="p-6 sm:p-12">
           <p className="eyebrow">Prueba gratis · 5 minutos</p>
           <h2 className="mt-3 text-3xl font-semibold leading-tight tracking-tight sm:text-[40px]">¿Su patojo necesita tutoría? Averígüelo aquí.</h2>
@@ -27,7 +27,7 @@ export function ExamTeaser() {
 
         {/* Vista previa de una pregunta */}
         <div className="hidden items-center bg-white/5 p-8 sm:flex sm:p-12">
-          <div className="w-full rounded-md bg-white p-6 text-ink shadow-2xl">
+          <div className="w-full rounded-md bg-surface p-6 text-ink shadow-2xl">
             <div className="flex gap-1">
               {Array.from({ length: 11 }, (_, k) => <span key={k} className={`h-1.5 flex-1 rounded-sm ${k < 2 ? "bg-brand" : k === 2 ? "bg-brand/40" : "bg-line"}`} />)}
             </div>

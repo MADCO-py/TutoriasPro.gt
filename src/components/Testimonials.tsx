@@ -13,11 +13,11 @@ export function Testimonials() {
         </div>
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {TESTIMONIALS.map((t) => (
-            <figure key={t.name} className="flex flex-col rounded-xl bg-white p-6 transition-shadow hover:shadow-lg">
+            <figure key={t.name} className="flex flex-col rounded-xl bg-surface p-6 transition-shadow hover:shadow-lg">
               <Quote className="h-7 w-7 fill-brand/15 text-brand" />
               <blockquote className="mt-4 flex-1 text-[15px] leading-relaxed">“{t.text}”</blockquote>
               <figcaption className="mt-6 flex items-center gap-3 border-t border-line pt-4">
-                <Initials name={t.name} className="h-10 w-10 bg-ink text-sm" />
+                <Initials name={t.name} className="h-10 w-10 bg-ink text-sm text-surface" />
                 <span>
                   <span className="block font-semibold">{t.name}</span>
                   <span className="text-sm text-muted">{t.role}</span>

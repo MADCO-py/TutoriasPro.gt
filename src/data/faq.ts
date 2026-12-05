@@ -1,4 +1,5 @@
 import { PHONE_DISPLAY } from "./site";
+import { UNI_DISCOUNT } from "@/lib/pricing";
 
 // Preguntas frecuentes: se usan en la sección de Preguntas y en el asistente virtual.
 // "keywords" ayuda al asistente a encontrar la respuesta cuando el papá escribe.
@@ -34,6 +35,13 @@ export const FAQ: FaqItem[] = [
     action: { label: "Abrir la calculadora", section: "precios" },
     a: "Cada tutor pone su precio recomendado. Va desde Q40 por 40 minutos hasta unos Q140 por 2 horas. En la calculadora de precios puede ver el total exacto antes de escribirnos.",
     keywords: ["cuesta", "precio", "cobran", "pisto", "costo", "vale", "cuanto", "tarifa", "quetzales"],
+  },
+  {
+    q: "¿Hay descuento para universitarios?",
+    cat: "precios",
+    action: { label: "Ver el descuento", section: "universitarios" },
+    a: `¡Sí! Si usted es estudiante universitario y lleva sus propias tutorías, tiene ${UNI_DISCOUNT * 100} % de descuento en todas sus clases, sin importar la universidad (USAC, Landívar, UVG, Marroquín, Galileo, Mariano Gálvez y las demás). Solo nos manda foto de su carné vigente por WhatsApp.`,
+    keywords: ["universitario", "universidad", "carne", "carné", "estudiante", "usac", "galileo", "mariano", "descuento"],
   },
   {
     q: "¿Hay descuento por hermanos o amigos?",

@@ -9,15 +9,15 @@ export function TutorCard({ tutor, covers }: { tutor: Tutor; covers?: Subject[] 
   return (
     <Link
       to={`/tutor/${tutor.slug}`}
-      className="group flex w-full flex-col rounded-xl bg-cloud p-5 sm:p-6 transition-all hover:-translate-y-1 hover:bg-white hover:shadow-xl"
+      className="group flex w-full flex-col rounded-xl bg-cloud p-5 sm:p-6 transition-all hover:-translate-y-1 hover:bg-surface hover:shadow-xl"
     >
       <div className="flex items-start justify-between">
         <Initials name={tutor.name} className="h-14 w-14 text-lg" />
-        <span className="rounded bg-white px-2.5 py-1 text-xs font-semibold text-ink group-hover:bg-cloud">{tutor.university}</span>
+        <span className="rounded bg-surface px-2.5 py-1 text-xs font-semibold text-ink group-hover:bg-cloud">{tutor.university}</span>
       </div>
 
       {covers && (
-        <p className="mt-4 flex items-center gap-1.5 rounded bg-ink px-2.5 py-1.5 text-xs font-semibold text-white">
+        <p className="mt-4 flex items-center gap-1.5 rounded bg-ink px-2.5 py-1.5 text-xs font-semibold text-surface">
           <CheckCircle2 className="h-3.5 w-3.5 text-brand" />
           Da {covers.map((s) => SUBJECTS.find((x) => x.value === s)?.label).join(" y ")}
         </p>
@@ -38,7 +38,7 @@ export function TutorCard({ tutor, covers }: { tutor: Tutor; covers?: Subject[] 
         ))}
       </div>
 
-      <div className="mt-4 flex gap-2 rounded-lg bg-white p-3 text-sm group-hover:bg-cloud">
+      <div className="mt-4 flex gap-2 rounded-lg bg-surface p-3 text-sm group-hover:bg-cloud">
         <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
         <p><span className="font-semibold">Dato curioso:</span> {tutor.funFacts[0]}</p>
       </div>

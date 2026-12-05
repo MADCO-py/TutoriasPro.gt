@@ -6,7 +6,7 @@ import { UNIVERSITIES } from "@/data/subjects";
 
 export function Footer() {
   return (
-    <footer className="border-t border-line bg-white">
+    <footer className="border-t border-line bg-surface">
       <div className="container-x grid gap-10 py-12 sm:grid-cols-3">
         <div>
           <Logo />

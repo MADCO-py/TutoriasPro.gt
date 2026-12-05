@@ -21,7 +21,7 @@ export function DayPicker({ value, onChange, size = "md" }: { value: Day[]; onCh
           <button
             key={d.value} type="button" onClick={() => toggle(d.value)} aria-pressed={value.includes(d.value)}
             className={cn("h-9 min-w-[44px] rounded border px-2 text-sm font-medium transition-colors",
-              value.includes(d.value) ? "border-brand bg-brand text-white" : "border-line bg-white hover:border-ink")}
+              value.includes(d.value) ? "border-brand bg-brand text-white" : "border-line bg-surface hover:border-ink")}
             title={d.label}
           >
             {d.short}

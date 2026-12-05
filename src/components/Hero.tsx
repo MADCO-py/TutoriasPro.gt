@@ -19,7 +19,7 @@ export function Hero() {
 
   return (
     <section
-      className="relative h-[calc(100svh-117px)] min-h-[520px] overflow-hidden bg-ink"
+      className="relative h-[calc(100svh-117px)] min-h-[520px] overflow-hidden bg-navy"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       aria-roledescription="carrusel"
@@ -81,14 +81,14 @@ export function Hero() {
       <button
         onClick={() => setI((i - 1 + n) % n)}
         aria-label="Foto anterior"
-        className="absolute left-5 top-1/2 z-10 hidden -translate-y-1/2 rounded bg-white/90 p-2 text-ink hover:bg-white sm:block"
+        className="absolute left-5 top-1/2 z-10 hidden -translate-y-1/2 rounded bg-white/90 p-2 text-navy hover:bg-white sm:block"
       >
         <ChevronLeft className="h-5 w-5" />
       </button>
       <button
         onClick={() => setI((i + 1) % n)}
         aria-label="Foto siguiente"
-        className="absolute right-5 top-1/2 z-10 hidden -translate-y-1/2 rounded bg-white/90 p-2 text-ink hover:bg-white sm:block"
+        className="absolute right-5 top-1/2 z-10 hidden -translate-y-1/2 rounded bg-white/90 p-2 text-navy hover:bg-white sm:block"
       >
         <ChevronRight className="h-5 w-5" />
       </button>

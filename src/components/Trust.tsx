@@ -50,14 +50,14 @@ export function Trust() {
 
           <div className="mt-8 grid gap-3 sm:flex sm:flex-wrap">
             <button onClick={() => goTo("tutores")} className="btn-dark">Ver tutores</button>
-            <button onClick={() => goTo("precios")} className="btn bg-white text-ink hover:bg-line">Calcular precio</button>
+            <button onClick={() => goTo("precios")} className="btn bg-surface text-ink hover:bg-line">Calcular precio</button>
           </div>
         </div>
         <div className="grid min-h-[320px] grid-cols-2 grid-rows-2 gap-1">
           {GALLERY.map((g) => (
             <div key={g.image} className="group relative overflow-hidden">
               <img src={g.image} alt={g.label} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
-              <span className="absolute bottom-3 left-3 rounded bg-white/90 px-2.5 py-1 text-xs font-medium text-ink">{g.label}</span>
+              <span className="absolute bottom-3 left-3 rounded bg-white/90 px-2.5 py-1 text-xs font-medium text-navy">{g.label}</span>
             </div>
           ))}
         </div>
